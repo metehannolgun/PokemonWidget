@@ -7,13 +7,17 @@
 
 import SwiftUI
 
+
+
 struct ContentView: View {
     var body: some View {
         VStack {
             VStack{
                 ForEach(pokemonDizisi) {
                     pokemon in
-                    PokemonView(pokemon: pokemon)
+                    PokemonView(pokemon: pokemon).onTapGesture(perform: {
+                        userDefaultKaydet(pokemon:pokemon)
+                    })
                         
                 }
             }
@@ -21,6 +25,10 @@ struct ContentView: View {
                 
         }
         .padding()
+    }
+    func userDefaultKaydet(pokemon: Pokemon) {
+        print(pokemon.isim)
+        
     }
 }
 
